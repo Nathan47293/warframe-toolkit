@@ -117,6 +117,12 @@ check(ready(facts({ statuses: [{ context: 'CodeRabbit', state: 'pending', descri
 check(!ready(facts({ statuses: [{ context: 'CodeRabbit', state: 'pending', description: 'Review in progress', updated_at: t(40) }, ...statusDone] })).ready, 'a newer in-progress status is not ready');
 check(!ready(facts({ statuses: [{ context: 'CodeRabbit', state: 'success', description: 'Review skipped: 160 files exceed the limit of 150', updated_at: t(40) }] })).ready, 'a skipped review is not ready');
 check(!ready(facts({ statuses: [] })).ready, 'no CodeRabbit status at all is not ready');
+// A head skipped for want of a manual start, with no summary covering it: an action, not a wait.
+const manualSkip = facts({ statuses: [{ context: 'CodeRabbit', state: 'success', description: 'Review skipped', updated_at: t(40) }], issueComments: [] });
+r = ready(manualSkip);
+check(r.kinds.includes('skipped') && !r.kinds.includes('in-progress') && r.reasons.join().includes('@coderabbitai review'), `a skipped head names the manual start and is not in progress (${r.kinds})`);
+r = cr.report(1, manualSkip, {});
+check(r.state === 'blocked', `...and reports blocked, so the loop acts instead of waiting it out (${r.state})`);
 
 // Outside-diff findings in a review body on the head.
 const outside = { id: 11, user: BOT, state: 'COMMENTED', commit_id: HEAD, submitted_at: t(29), body: '<details><summary>⚠️ Outside diff range comments (1)</summary> ... </details>' };

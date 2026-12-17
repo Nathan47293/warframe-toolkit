@@ -265,16 +265,18 @@ function judgeReady(sha, facts, now = Date.now()) {
   if (!st) add('in-progress', 'no CodeRabbit status on the head yet');
   else if (cool) {
     if (!waived) add('rate-limited', `CodeRabbit's status on the head reads "${st.description}"; still unreviewed at ${new Date(cool.reportedAt + WAIVE_AFTER_MS).toISOString()}, the review counts as approved (push a fix to retrigger; never @coderabbitai review)`);
-  } else if (/skipped/i.test(st.description || '')) add('skipped', `CodeRabbit skipped the head ("${st.description}")`);
+  } else if (/skipped/i.test(st.description || '')) add('skipped', `CodeRabbit skipped the head ("${st.description}"): if its comment says the head needs a manual start, post "@coderabbitai review" once for this head; otherwise push a fix`);
   else if (!completed) add('in-progress', `CodeRabbit's status on the head reads "${st.description || st.state}"`);
 
   // The summary's coverage marker should reach the head. It can lag behind a completed review (seen:
   // the head's status read "Review completed" minutes after the summary's last edit, marker still on
   // the previous commit), so a completed status on the head that is NEWER than the summary also counts.
-  // A waived review covers nothing, and needs not to.
+  // A waived review covers nothing, and needs not to; nor does a skipped one, which is an action to
+  // take, not a review to wait for (counted as in-progress it read pending, and the loop waited out).
+  const skipped = kinds.includes('skipped');
   const cov = coveredCommit(facts.issueComments);
   const statusNewer = completed && (!cov || new Date(st.updated_at || st.created_at) > new Date(cov.updatedAt));
-  if (!waived) {
+  if (!waived && !skipped) {
     if (!cov && !statusNewer) add('in-progress', 'the CodeRabbit summary does not say which commit it covered');
     else if (cov && !sameSha(cov.sha, sha) && !statusNewer) add('in-progress', `the CodeRabbit summary covers ${cov.sha.slice(0, 12)}, not the head`);
   }
