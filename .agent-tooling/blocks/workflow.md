@@ -515,7 +515,9 @@ Once a PR is open, work CodeRabbit's review to completion, with no go-ahead per 
    - Push once (if anything changed), then mark the round handled:
      `node .claude/scripts/coderabbit-prompt.js <pr> --commit <latestReviewId> <hash>`, where `<hash>`
      is the report's 16-character `hash`, not a commit sha. Back to step 2.
-4. **`blocked`:** work each of its `reasons` the same way, then read the state again.
+4. **`blocked`:** work each of its `reasons` the same way, then read the state again. A head CodeRabbit
+   skipped because it needs a manual start (its free plan, on public repos under 10 stars) gets one
+   `@coderabbitai review` comment, once per head.
 5. **`rate-limited`** (a fair-use cooldown): 10 minutes or less, wait it out (`--wait` does), then
    push the round's fixes if there are any, after `retriggerAfter`. Longer than 10 minutes, the
    CodeRabbit review counts as approved. With no ETA, or a head still unreviewed after the cooldown
@@ -523,8 +525,8 @@ Once a PR is open, work CodeRabbit's review to completion, with no go-ahead per 
    applies this: such a head reads `clean` (or `blocked` by what is left) with `reviewWaived`, and
    passes `--merge-ready`. A waived review never waives CI green on the head, every thread resolved,
    no outside-diff findings left on the head, no person's requested changes, or a mergeable PR. Never
-   post `@coderabbitai review` (it is billed per reviewed file), never push an empty commit, and never
-   turn on paid or usage-based reviews.
+   post `@coderabbitai review` here (it is billed per reviewed file; step 4 covers the free plan's manual
+   start), never push an empty commit, and never turn on paid or usage-based reviews.
 6. **`clean`:** confirm once after a minute or two (one more report). Still clean: the loop is done.
    The PR is ready only with every check green on its head as well, required or not. A red check
    that predates the PR is still yours: fix it in the PR (or a small prerequisite PR), or report it

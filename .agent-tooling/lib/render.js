@@ -24,7 +24,7 @@ const workflow = require('./workflow.js');
 const cloud = require('./cloud.js');
 const adapters = require('../adapters/index.js');
 
-const UPSTREAM_REPO = 'dalatea-ai/marshal';
+const UPSTREAM_REPO = 'Nathan47293/marshal';
 const GENERATOR_DIRS = ['lib', 'adapters', 'catalog', 'blocks'];
 const VENDOR_DIR = '.agent-tooling';
 const LOCK = `${VENDOR_DIR}/lock.json`;
