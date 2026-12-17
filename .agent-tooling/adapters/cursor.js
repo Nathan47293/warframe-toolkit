@@ -51,7 +51,7 @@ function render(model) {
   const block = [
     `Never push to or delete the ${prod} branch: it changes only by a merged PR, under the merge rule in AGENTS.md. Never force-push without the developer.`,
     "When a project hook blocks a call with a confirmation code, show the developer the action and the code, wait for their `confirm` reply, then re-run it unchanged. Never read or write ~/.agent-tooling: it holds the confirmation store and the developer's credentials.",
-    'Never post `@coderabbitai review` (it is billed); retrigger a review by pushing a fix.',
+    'Post `@coderabbitai review` only when CodeRabbit skipped the head because it needs a manual start (free plan, public repo under 10 stars), once per head; otherwise retrigger a review by pushing a fix.',
     'Never delete data on your own initiative, nor a long-lived branch. Merged temp branches and worktrees go only through `node .claude/scripts/worktree.js sweep`, which checks them first; never delete a worktree by hand.',
   ];
   const permissions = {

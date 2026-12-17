@@ -1,20 +1,20 @@
 {
   "lockVersion": 1,
   "upstream": {
-    "repo": "dalatea-ai/marshal",
-    "commit": "cb88ec04eddd160f6720a83e31b52ae1b3da1c93",
-    "describe": "cb88ec0",
+    "repo": "Nathan47293/marshal",
+    "commit": "3f7e4aa1855970089076cf99a73869b2efa5ee73",
+    "describe": "3f7e4aa",
     "dirty": false
   },
   "generator": {
     ".agent-tooling/adapters/claude.js": "9ab23bf5466268e82b4c8204b398d9a8bfcbca7bced13dd42bac4cb20d2b634e",
-    ".agent-tooling/adapters/cursor.js": "3e679e8727a7eaaf6766b8f5536851cf40a0908ec57c8ea688e27fa8db462649",
+    ".agent-tooling/adapters/cursor.js": "6d7a9c4e99d853c7c4e0b9f68d6b489660b250bf6ac4f8ac3e999bcb239c43d5",
     ".agent-tooling/adapters/grok.js": "162f0cb785d2bb7c5f6689270a6ff0bd6fe66b98437f446463348bb24d519e96",
     ".agent-tooling/adapters/index.js": "0b28d75a24390b4f192817e2f0adbb9aed58409ab82cee1d3963803854576a4b",
     ".agent-tooling/blocks/agents-facts.md": "e02d06b9ea3a919cc196f9bf1ba7ea8044390bf2e7c343348985105f642c549b",
-    ".agent-tooling/blocks/agents-policy.md": "e292bff826c7fd56e14a934d380c4dabc9c163d72b1a51a716e70c400d92de6c",
+    ".agent-tooling/blocks/agents-policy.md": "0fb72261abefa6343d739e3d15954a21a5acc2a242b8cd1f27119443c0b4ee37",
     ".agent-tooling/blocks/bug-workflow.md": "ba60809c6e5655c6ac0bec4e10bc4bc62f8322da69a544b2539b44ea57a6a8cb",
-    ".agent-tooling/blocks/workflow.md": "46ddbd019358f72d9c2bbf326fdde0a00d829377cad57e3a806f969b63cf8e42",
+    ".agent-tooling/blocks/workflow.md": "4432534892fb4ba133e6b2676675ec98d22ed20e35ce0cb4093134a761b4d955",
     ".agent-tooling/catalog/guards.json": "f8c630f81ab4601d231b4c8867cca9b15b0010f41e6749a948b6a43308679006",
     ".agent-tooling/catalog/mcp-servers.json": "6df00c58e456f0bfac276660edbe37e99fccf7e0f65754472b9f42be7be494e5",
     ".agent-tooling/lib/agents.js": "73a7cb45890f4a7a3b866f421a920fdecd0b59059401abb784449d8910e332b3",
@@ -27,7 +27,7 @@
     ".agent-tooling/lib/init.js": "839793be58d445b9bd2c1b4c373948fde5ef9fec5b8167a07b242be325e6a8fd",
     ".agent-tooling/lib/install.js": "b44746e15ee7e54a9c029b6e64e8d0b2e796ff0f0209c4270a8673c7c741a7af",
     ".agent-tooling/lib/model.js": "4a50e8bfc047ef9e5604d6d545864c3218776e277f92cb8fdb0591a265d6f2b6",
-    ".agent-tooling/lib/render.js": "44e1eb122b7061a3ec5a26f5ce7d2713e6f0082e2160d584c20fb91c89f13dd0",
+    ".agent-tooling/lib/render.js": "173492a6e2f7d47230cdaa67f4bc0dc0b2be2fdb7048339dd037b02642ad50c9",
     ".agent-tooling/lib/rules.js": "785ed6b45b64b3a0e435abd09e6dadc68d9bf0046f641cae3153b5e79396f1cd",
     ".agent-tooling/lib/toml.js": "3437a054cd3cf6aa002bc1354cefe341770c5c5eeb74c7709ca1962deb17ea8b",
     ".agent-tooling/lib/workflow.js": "e7c32293e2a3a090b486b79626f32ad4661cea863df522a1638742a9a729c85e",
@@ -336,7 +336,7 @@
     },
     ".claude/workflow.md": {
       "kind": "generated",
-      "sha256": "4f19f11c5a64925eab212987dfbafd4ccb155e11db444c4bf981430ebc5ffa76"
+      "sha256": "149848c8e79aa408a7345ec1b44ed4e6a3c1215e774f891ea9a3958b0092b632"
     },
     ".claude/workflows/orchestrate-run.js": {
       "kind": "asset",
@@ -368,7 +368,7 @@
     },
     ".cursor/permissions.json": {
       "kind": "generated",
-      "sha256": "675d3401eb3180f5c23546d9b24d6c77713cf915d178f0196a2bd0d745bebce2"
+      "sha256": "9c5982cd326cf9db3af8459d93409177df945d7ad97ead5adf8f9f223c1d52a4"
     },
     ".cursor/rules/karpathy-guidelines.mdc": {
       "kind": "asset",
@@ -416,7 +416,7 @@
   "blockHashes": {
     ".gitattributes#owned-files": "fd0e0facf62938a68e8ce2a58430e5f5dfbe049d6cce8f44dedb9a4a2a29ad53",
     ".gitignore#local-only": "14bb226899af3503fab21e993fd7533ad0b7cba2181fb097e9f711a9b284a6f2",
-    "AGENTS.md#policy": "839ad7f723402251ef956c4142dd61c877ae34bebdaa21ee0a5810082a773139",
+    "AGENTS.md#policy": "c8b7a0d4246c3c95222c5fc7558ca3e74660c47242d1dfde01a1b05a2df076c2",
     "AGENTS.md#repo-facts": "734ecdfe6a0b47eb05dc51d421eb29c4087b2c028b2e0af7c61d56140f3ffcf6"
   }
 }
