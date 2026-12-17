@@ -1,0 +1,78 @@
+{
+  "timeout": 30,
+  "guards": [
+    {
+      "id": "sql",
+      "script": ".claude/hooks/check-destructive-sql.js",
+      "on": "mcp",
+      "why": "Classifies every Supabase write; asks on destructive SQL and infrastructure tools (under Cursor, by a one-time confirmation code). Registered whether or not the repo configures Supabase, because a developer's own config can add the server."
+    },
+    {
+      "id": "jira-create",
+      "script": ".claude/hooks/check-jira-create.js",
+      "on": "mcp",
+      "matcher": ".*__(createJiraIssue|editJiraIssue|transitionJiraIssue|addCommentToJiraIssue|addOrEditJiraIssueComment|executeDestructive|executeWrite)$",
+      "why": "Every Jira issue an agent creates is assigned, a task or story sits under one of repo.json jira.epics, and no title names the person it is assigned to. The Atlassian connector's generic executeDestructive (any of its deletes, a Jira issue's included, past jira.js) asks, and is denied in a Claude Code cloud session: destructive Atlassian operations stay on the laptop. A subagent's Jira write (create, edit, transition, comment, or any Jira operation through the connector's generic executeWrite: one whose name names no other product), which runs without a prompt, is denied with a hand-back naming the call: Jira is the main agent's job. The main agent's createJiraIssue through executeWrite is judged as a create; another product's executeWrite (Confluence, Compass, Bitbucket, Trello, Loom) is left to the permission prompt. A create (other than a subtask or epic) where repo.json sets up no Jira project but creates run unasked (the Atlassian server listed, no repo.json, or a cloud session) asks. Registered whether or not the repo configures Jira, because a developer's own config can add the Atlassian server; Cursor's copy routes by tool name and allows every other MCP call."
+    },
+    {
+      "id": "pr-sync",
+      "script": ".claude/hooks/check-pr-sync.js",
+      "on": "shell",
+      "why": "Blocks gh pr create from a head that is behind its base or unpushed."
+    },
+    {
+      "id": "git-policy",
+      "script": ".claude/hooks/check-git-policy.js",
+      "on": "shell",
+      "claudeTools": ["ExitWorktree", "Agent", "Workflow", "mcp__claude-code-remote__send_message", "mcp__claude-code-remote__send_later", "mcp__claude-code-remote__create_trigger", "mcp__claude-code-remote__update_trigger", "mcp__claude-code-remote__fire_trigger"],
+      "grokTools": ["read_file", "list_dir", "grep", "search_replace", "write"],
+      "why": "The merge rule, pushes, branch deletion, worktree removal and ignored files; prod EC2 under Cursor; production workflows (repo.json productionWorkflows), jira.js deletes and every raw aws call but a read (outside ssm-run.js), confirmed in every tool; a main-session commit in a run worktree, confirmed; the developer's ~/.agent-tooling folder (the confirmation store and the Jira credentials) off limits in every tool; a session message, reminder or scheduled task (Claude Code's cloud session tools) naming a live confirmation code issued on this machine, refused; which helpers a lead may spawn and which workflows may run (Claude Code): no isolation, no helper model, and an orchestrate-run build only with the developer's approved run plan."
+    }
+  ],
+  "openTasks": {
+    "script": ".claude/hooks/check-open-tasks.js",
+    "why": "Every tool's stop (Claude Code and Grok Build: Stop; Cursor: stop, with --cursor and a loop_limit of 1), with the `tasks` feature ticked: when the main agent ends its turn while a task on its own list (Claude Code: the session's .agent-tooling/state/tasks/<session id>.json; Grok: its plan.json; Cursor: the .agent-tooling/tasks.json mirror) is open and not marked Waiting:, it pushes the agent on once, naming those tasks. The Jira holds are the `jira` feature's. It never loops and fails open, so it is not failClosed."
+  },
+  "cursorConfirm": {
+    "script": ".claude/hooks/confirm-ask.js",
+    "why": "Cursor only (beforeSubmitPrompt): reads the developer's `confirm <code>` reply and approves the one action a guard blocked with that code. It never blocks a message, so it is not failClosed."
+  },
+  "claudeHooks": [
+    {
+      "script": ".claude/hooks/context-autopilot.js",
+      "events": { "PostToolUse": "*", "UserPromptSubmit": null, "PreCompact": null, "PostCompact": null, "SessionStart": null },
+      "why": "The context autopilot: tells the agent when the compaction range opens, holds compaction until it saves its handoff note, gives every compaction custom instructions, and hands the agent its own first message afterwards; only with the `autopilot` feature ticked (unticked, plain Claude Code compaction). Claude Code only; it does nothing under Cursor or Grok, which also run these hooks."
+    },
+    {
+      "script": ".claude/hooks/check-installs.js",
+      "events": { "SessionStart": "startup|resume" },
+      "why": "The install notice: when a session starts or resumes with a package-lock.json and no node_modules, it tells the agent to run npm ci first; never in a linked worktree (its .git is a file) or under a parent checkout whose node_modules Node resolves. Claude Code only (Cursor and Grok have no session-start event; the policy's setup rule covers them); never after a compaction, and it never blocks."
+    },
+    {
+      "script": ".claude/hooks/session-role.js",
+      "events": { "SessionStart": "startup|resume|clear|fork" },
+      "why": "The session's start line: when a session starts, resumes, is cleared (/clear) or is forked (/branch, --fork-session), it reads the person's ticked tooling features (git config --global agent.features, lib/features.js). Unset, it tells the agent to show the eight-row checklist in its first reply, with the suggested ticks, and to save the answer with git config --global agent.features; set, it names the features on in one line, and with `tasks` ticked it names the session's own task file (.agent-tooling/state/tasks/<session id>.json). A cloud session is only a helper the laptop starts: it is told so in one line, gets no checklist, takes the developer's git identity from the cloud environment's variables and moves a clean, fresh clone to the integration branch. Claude Code only (Cursor and Grok read the setting at their first reply, as the policy says); never after a compaction, and it never blocks."
+    },
+    {
+      "script": ".claude/hooks/jira-milestones.js",
+      "events": { "PostToolUse": "Bash|PowerShell|.*__(transitionJiraIssue|addCommentToJiraIssue|addOrEditJiraIssueComment|editJiraIssue|createJiraIssue|searchJiraIssuesUsingJql|executeWrite)$", "UserPromptSubmit": null },
+      "why": "Jira keeps itself current: a task (or a product parent's subtask) is Done once its work is merged into the production branch, so after a PR merge (gh pr merge, or a cloud session's REST merge) whose base, looked up with gh pr view <n> --json baseRefName, is the production branch, it tells the agent to move, in the same turn, each task tracked in Jira (its key in the task's `jira` field) whose work that merge carried to Done, and marks the milestone in .agent-tooling/state/ until a Jira write on an existing issue through the Atlassian MCP (a transition, a comment or an edit, also through the connector's executeWrite, read as the tool it names) or through the toolkit's plain-text Jira script (a comment, move, edit or create that printed its line) clears it; the open-tasks check holds the turn's end once while it is pending. A merge into the integration branch, a lookup that fails and every other milestone ask nothing of Jira. A transition whose response says the issue is now Done (or a move through that script whose line says Done) tells the agent to check its parent: every subtask Done closes it. A JQL search of the developer's open-sprint issues (the jira skill's sweep) records its time in the session's own .agent-tooling/state/jira-sweep-<session id>.json, where every prompt (UserPromptSubmit) records its own time too, in a repo with Jira; the open-tasks check holds that session's turn end once when no sweep followed its latest prompt. Claude Code only (Cursor and Grok follow the policy's rule), file reads and writes only, never blocking."
+    },
+    {
+      "script": ".claude/hooks/confirm-ask.js",
+      "events": { "UserPromptSubmit": null },
+      "why": "One-time codes in a Claude Code cloud session (CLAUDE_CODE_REMOTE=true): its auto mode lets no permission prompt reach the developer, so every guard that would ask denies with a code bound to the session instead (lib/guard-core.js cloudAsk), and this reads the developer's whole reply `confirm <code>` and approves that one action once. It does nothing in a laptop session, or under Cursor or Grok (Cursor has its own beforeSubmitPrompt registration); it never blocks a message."
+    }
+  ],
+  "forbidden": [
+    { "path": ".agents", "why": "Claude Code does not read .agents/; shared skills live in .claude/skills, which every tool reads." }
+  ],
+  "conditionalAssets": {
+    ".claude/scripts/ssm-run.js": "ec2",
+    ".claude/scripts/ssm-run.test.js": "ec2",
+    ".claude/scripts/run-npx.js": "npx-server",
+    ".claude/scripts/jira.js": "jira",
+    ".claude/scripts/jira.test.js": "jira",
+    ".claude/skills/jira/SKILL.md": "jira"
+  }
+}

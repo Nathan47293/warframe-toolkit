@@ -1,0 +1,10 @@
+# >>> agent-tooling local-only (generated; edit .agent-tooling/repo.json, not this block)
+# Local to each machine; never committed.
+/.claude/worktrees/
+/.claude/settings.local.json
+/.claude/.cache/
+/.agent-tooling/handoff/
+/.agent-tooling/credentials/
+/.agent-tooling/tasks.json
+/.agent-tooling/state/
+# <<< agent-tooling local-only

@@ -1,0 +1,29 @@
+{
+  "autoRun": {
+    "allow_instructions": [
+      "Read-only Supabase MCP tools may run without asking.",
+      "Supabase execute_sql and apply_migration may run: a hook classifies every statement, and destructive ones wait for the developer.",
+      "`git add …` may run: a commit stays local until it is pushed.",
+      "`git commit …` may run: a commit stays local until it is pushed.",
+      "`git push …` may run: the git-policy guard checks every push.",
+      "`gh pr create …` may run: the PR guard checks every PR it opens.",
+      "`gh pr merge …` may run: the git-policy guard checks every merge, and asks before one that deploys production.",
+      "`node .agent-tooling/sync.js check …` may run: an offline drift check that writes nothing.",
+      "`node .agent-tooling/sync.js render …` may run: it rewrites only the generated files, from the repo's own repo.json.",
+      "`node .agent-tooling/sync.js doctor …` may run: it only reads this machine, unless --fix adds read-only tools to the Cursor allowlist, turns on git's core.longpaths on Windows or sets the scout's and verifier's pinned lines.",
+      "`node .claude/hooks/run-tests.js …` may run: it runs the repo's own suites.",
+      "`node .claude/scripts/coderabbit-prompt.js …` may run: the review loop's helper, which writes only its own state, the reply on a skipped finding and the resolving of review threads.",
+      "`node .claude/scripts/worktree.js …` may run: an orchestrated run's worktrees: it removes only the worktrees it made and deletes only a short-lived branch whose work is provably merged, and its `land` pushes, with a lease, a run's combined branch or its task branches, each only at its verified head. The git-policy guard still denies a subagent every worktree.js command but `list` and `suite`.",
+      "`node .claude/hooks/lib/features.js …` may run: it only prints the person's tooling features checklist, with what `git config --global agent.features` ticks.",
+      "`gh pr view …` may run: it only reads the PR.",
+      "`gh pr checks …` may run: it only reads the PR's checks.",
+      "`gh pr list …` may run: it only reads the PRs."
+    ],
+    "block_instructions": [
+      "Never push to or delete the main branch: it changes only by a merged PR, under the merge rule in AGENTS.md. Never force-push without the developer.",
+      "When a project hook blocks a call with a confirmation code, show the developer the action and the code, wait for their `confirm` reply, then re-run it unchanged. Never read or write ~/.agent-tooling: it holds the confirmation store and the developer's credentials.",
+      "Never post `@coderabbitai review` (it is billed); retrigger a review by pushing a fix.",
+      "Never delete data on your own initiative, nor a long-lived branch. Merged temp branches and worktrees go only through `node .claude/scripts/worktree.js sweep`, which checks them first; never delete a worktree by hand."
+    ]
+  }
+}
