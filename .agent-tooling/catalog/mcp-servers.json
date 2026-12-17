@@ -1,0 +1,19 @@
+{
+  "supabase": {
+    "description": "Supabase hosted MCP server: per-developer OAuth login, no project pin, all eight feature groups. Writes go through .claude/hooks/check-destructive-sql.js.",
+    "connectors": ["claude_ai_Supabase", "Supabase"],
+    "transport": "http",
+    "url": "https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching,storage"
+  },
+  "chrome-devtools": {
+    "description": "Chrome DevTools MCP for front-end debugging. Launched through run-npx.js because Claude Code on Windows cannot spawn npx without a shell. The name has no space: Grok rejects every tool of a server whose name contains one.",
+    "transport": "stdio",
+    "npx": ["-y", "chrome-devtools-mcp@latest"]
+  },
+  "atlassian": {
+    "description": "Atlassian Rovo MCP (Jira, Confluence) on its v2 OAuth endpoint (the v1 /authv2 one is switched off on 1 Mar 2027): each developer signs in, no secret in the repo.",
+    "connectors": ["claude_ai_Atlassian_MCP", "Atlassian_MCP"],
+    "transport": "http",
+    "url": "https://mcp.atlassian.com/v2/mcp"
+  }
+}

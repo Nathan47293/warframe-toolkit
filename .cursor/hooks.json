@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node .claude/hooks/check-pr-sync.js",
+        "timeout": 30,
+        "failClosed": true
+      },
+      {
+        "command": "node .claude/hooks/check-git-policy.js",
+        "timeout": 30,
+        "failClosed": true
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "node .claude/hooks/check-destructive-sql.js",
+        "timeout": 30,
+        "failClosed": true
+      },
+      {
+        "command": "node .claude/hooks/check-jira-create.js",
+        "timeout": 30,
+        "failClosed": true
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node .claude/hooks/confirm-ask.js",
+        "timeout": 30
+      }
+    ],
+    "stop": [
+      {
+        "command": "node .claude/hooks/check-open-tasks.js --cursor",
+        "timeout": 30,
+        "loop_limit": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "lockVersion": 1,
+  "upstream": {
+    "repo": "dalatea-ai/marshal",
+    "commit": "cb88ec04eddd160f6720a83e31b52ae1b3da1c93",
+    "describe": "cb88ec0",
+    "dirty": false
+  },
+  "generator": {
+    ".agent-tooling/adapters/claude.js": "9ab23bf5466268e82b4c8204b398d9a8bfcbca7bced13dd42bac4cb20d2b634e",
+    ".agent-tooling/adapters/cursor.js": "3e679e8727a7eaaf6766b8f5536851cf40a0908ec57c8ea688e27fa8db462649",
+    ".agent-tooling/adapters/grok.js": "162f0cb785d2bb7c5f6689270a6ff0bd6fe66b98437f446463348bb24d519e96",
+    ".agent-tooling/adapters/index.js": "0b28d75a24390b4f192817e2f0adbb9aed58409ab82cee1d3963803854576a4b",
+    ".agent-tooling/blocks/agents-facts.md": "e02d06b9ea3a919cc196f9bf1ba7ea8044390bf2e7c343348985105f642c549b",
+    ".agent-tooling/blocks/agents-policy.md": "e292bff826c7fd56e14a934d380c4dabc9c163d72b1a51a716e70c400d92de6c",
+    ".agent-tooling/blocks/bug-workflow.md": "ba60809c6e5655c6ac0bec4e10bc4bc62f8322da69a544b2539b44ea57a6a8cb",
+    ".agent-tooling/blocks/workflow.md": "46ddbd019358f72d9c2bbf326fdde0a00d829377cad57e3a806f969b63cf8e42",
+    ".agent-tooling/catalog/guards.json": "f8c630f81ab4601d231b4c8867cca9b15b0010f41e6749a948b6a43308679006",
+    ".agent-tooling/catalog/mcp-servers.json": "6df00c58e456f0bfac276660edbe37e99fccf7e0f65754472b9f42be7be494e5",
+    ".agent-tooling/lib/agents.js": "73a7cb45890f4a7a3b866f421a920fdecd0b59059401abb784449d8910e332b3",
+    ".agent-tooling/lib/blocks.js": "45b3da038985b0be5e7235a8ad92c4454f9959baf11ab97c0704a04f53442980",
+    ".agent-tooling/lib/check.js": "1f86e15b107eb756a88aa755380df47490b555f9abbd1784ddaa3d032822cb7b",
+    ".agent-tooling/lib/cloud.js": "414235d14ebce9f02df816b2c1a63c75617b5c8d92152c96288be679048d8ced",
+    ".agent-tooling/lib/config.js": "c79c63d420bdc3d2b1ac3c68d554d03ee0ca299e9e9908ef3c5c7d16759b908b",
+    ".agent-tooling/lib/doctor.js": "7ff165ea9902a2dc9ab10e69dbdd31b5df796385f63bf9715b291768154c5476",
+    ".agent-tooling/lib/fsutil.js": "136d96dc2f67d9e5f24c3423dc979026ccdad811a6feb10ca2d62fb216f5d1ac",
+    ".agent-tooling/lib/init.js": "839793be58d445b9bd2c1b4c373948fde5ef9fec5b8167a07b242be325e6a8fd",
+    ".agent-tooling/lib/install.js": "b44746e15ee7e54a9c029b6e64e8d0b2e796ff0f0209c4270a8673c7c741a7af",
+    ".agent-tooling/lib/model.js": "4a50e8bfc047ef9e5604d6d545864c3218776e277f92cb8fdb0591a265d6f2b6",
+    ".agent-tooling/lib/render.js": "44e1eb122b7061a3ec5a26f5ce7d2713e6f0082e2160d584c20fb91c89f13dd0",
+    ".agent-tooling/lib/rules.js": "785ed6b45b64b3a0e435abd09e6dadc68d9bf0046f641cae3153b5e79396f1cd",
+    ".agent-tooling/lib/toml.js": "3437a054cd3cf6aa002bc1354cefe341770c5c5eeb74c7709ca1962deb17ea8b",
+    ".agent-tooling/lib/workflow.js": "e7c32293e2a3a090b486b79626f32ad4661cea863df522a1638742a9a729c85e",
+    ".agent-tooling/sync.js": "2f1879cf9d69af0b1a975de62f95ca65325960462134d89acf3a782659e9d098"
+  },
+  "files": {
+    ".agent-tooling/cloud-setup.sh": {
+      "kind": "generated",
+      "sha256": "870999ffbb2bcf411fb10524ed6279952fc8f300cd55c2acec0e35b589dcba15"
+    },
+    ".claude/agents/lead.md": {
+      "kind": "asset",
+      "sha256": "83896742dccdf49a581ebd06ff3f1c4cefa3a4cac3a86adcf23b8285f23972d3"
+    },
+    ".claude/agents/reviewer.md": {
+      "kind": "asset",
+      "sha256": "3276d0a8df0d3ba43931413b2059ebea497e4ca9d3910a78cddab7d991ac3323"
+    },
+    ".claude/hooks/check-destructive-sql.js": {
+      "kind": "asset",
+      "sha256": "86ce6bf002a1d2e0f13a8e5729200f83596546af99c139d4d8d165385c39d0e9"
+    },
+    ".claude/hooks/check-destructive-sql.test.js": {
+      "kind": "asset",
+      "sha256": "e2e50a2ecb765bb3cf1f3a12407d710712d24b6608fd73a54a45f0c1cb034a63"
+    },
+    ".claude/hooks/check-git-policy.js": {
+      "kind": "asset",
+      "sha256": "73bffab7c1207c237f65a81846bd77705e55438ba34fec59113eb44ac66453dc"
+    },
+    ".claude/hooks/check-git-policy.test.js": {
+      "kind": "asset",
+      "sha256": "51266f96873253ebc4dd5388ff7c9c1ac043b75db18a512c7285c41e83e8bd8c"
+    },
+    ".claude/hooks/check-installs.js": {
+      "kind": "asset",
+      "sha256": "73284c4f32371a499284b94361b78185c86ad5c1347c746bc1947285f4d391e1"
+    },
+    ".claude/hooks/check-installs.test.js": {
+      "kind": "asset",
+      "sha256": "ce15d0e0807ef58bc54be58e1cb551f1ae6f3dbaa53cc882e8e1ea4659528075"
+    },
+    ".claude/hooks/check-jira-create.js": {
+      "kind": "asset",
+      "sha256": "0976238adb3ea2aed557bfc7767394a4d6d7693556393c17624b074a877613eb"
+    },
+    ".claude/hooks/check-jira-create.test.js": {
+      "kind": "asset",
+      "sha256": "a2cf583d3e6abc698aa244e58864e98adcc3755c2515d274ee8a0fe75f569d41"
+    },
+    ".claude/hooks/check-open-tasks.js": {
+      "kind": "asset",
+      "sha256": "751dc50901f45fba426a86617e09a0c9f4fe13084da93bcc34f7ef541942efc5"
+    },
+    ".claude/hooks/check-open-tasks.test.js": {
+      "kind": "asset",
+      "sha256": "b71f52d216dd5becb30907ad1fb6acbee4db248bf3ae469639d6e7464fa40cf1"
+    },
+    ".claude/hooks/check-pr-sync.js": {
+      "kind": "asset",
+      "sha256": "a09c73d3f27f5e63ea644f339cb295971b89f054b1ebe814868d3e9173006377"
+    },
+    ".claude/hooks/check-pr-sync.test.js": {
+      "kind": "asset",
+      "sha256": "4016fc76aa3094c6885b93e046c3eca10cbd82396d53aa6db4ef610ea24ef2e4"
+    },
+    ".claude/hooks/confirm-ask.js": {
+      "kind": "asset",
+      "sha256": "5e8b7d2d145b1fb4f96fc46c20be8095b57e4eab46ad1f7fab1369dabf8648b7"
+    },
+    ".claude/hooks/confirm-ask.test.js": {
+      "kind": "asset",
+      "sha256": "bdd0e72cc0593c839116e7177ff1619c5e3a6533fcb3f322bc99bafa12544f73"
+    },
+    ".claude/hooks/context-autopilot.js": {
+      "kind": "asset",
+      "sha256": "6059957b5684e4150faa0ac49373b6a3ef68480847c42313da6595cf327e145a"
+    },
+    ".claude/hooks/context-autopilot.test.js": {
+      "kind": "asset",
+      "sha256": "f38a94d3162534d06e0e0b8602df1ddf46174cc1ef8bd1c5d133f4c474417c1f"
+    },
+    ".claude/hooks/features.test.js": {
+      "kind": "asset",
+      "sha256": "d8abce8a34eafb4eeeabbfec4760c5cd41b271b0414bcdba64a7e143c15a6350"
+    },
+    ".claude/hooks/gh-rest.test.js": {
+      "kind": "asset",
+      "sha256": "44b2c4d974d974df76e613c8336722e623ddb0b3ec052f6ec7e54b2440521106"
+    },
+    ".claude/hooks/jira-milestones.js": {
+      "kind": "asset",
+      "sha256": "ea15566e11d0d714231d3b68aab2ee3532491bea92baa65a4613f41dc5cad062"
+    },
+    ".claude/hooks/jira-milestones.test.js": {
+      "kind": "asset",
+      "sha256": "0deddd32f180ac37bcbc807443f9ae50a362d02bb7f57a4a82de672e61ab452e"
+    },
+    ".claude/hooks/lib/checkout.js": {
+      "kind": "asset",
+      "sha256": "f3634a604b8a10dbdbf2f917310ed4e85c8b8c67e3d159178094d1390b384ecc"
+    },
+    ".claude/hooks/lib/claim.js": {
+      "kind": "asset",
+      "sha256": "29ddb8aa14db7ae60b67342d13b9f3799c6e1566d56edf4c144eb01cc2174ac3"
+    },
+    ".claude/hooks/lib/confirmations.js": {
+      "kind": "asset",
+      "sha256": "81cc7136a64b7ec10a57c283fd5785349a3455560c6d451da016edab18905965"
+    },
+    ".claude/hooks/lib/features.js": {
+      "kind": "asset",
+      "sha256": "d19b9f2130b3234aeae63cd11dfb78f71b015ba4e5f34dab8157b54bb4499ee4"
+    },
+    ".claude/hooks/lib/gh-rest.js": {
+      "kind": "asset",
+      "sha256": "5ae07d49394809978357dc88d792ce2b25168bc0d3f198a8470a130fb02dcbd7"
+    },
+    ".claude/hooks/lib/guard-core.js": {
+      "kind": "asset",
+      "sha256": "b101206a044c7311e22a73cd8db3724ae31e63099740269dcd797e984f80a3ef"
+    },
+    ".claude/hooks/lib/merged.js": {
+      "kind": "asset",
+      "sha256": "1b0951d6ae76e757e8b8be47276c2a7219e9f566c6be204fb73c3d0e019ecea2"
+    },
+    ".claude/hooks/lib/repo-config.js": {
+      "kind": "asset",
+      "sha256": "eac612d8764beeca0f1dc67e889f33211fd80d3d09f2cdcc45803eb534197ac6"
+    },
+    ".claude/hooks/lib/supabase-tools.js": {
+      "kind": "asset",
+      "sha256": "02bd58ebdf148dda996d77698f2006784a6591432d3d94e905bb50e80b760126"
+    },
+    ".claude/hooks/lib/worktree-files.js": {
+      "kind": "asset",
+      "sha256": "e2c351c0e14c7cae660a56008a31cbfe2c18c4993c0cbe82d83ed7397705f027"
+    },
+    ".claude/hooks/registration.test.js": {
+      "kind": "asset",
+      "sha256": "141127d1f3c66f45bd3e243f3dca91f4f9a978d94553c6e0b05cbaf77f8897c8"
+    },
+    ".claude/hooks/run-tests.js": {
+      "kind": "asset",
+      "sha256": "ad391b633f8570d891ff706befc8694d2558e9cb7c35e23df202b8b77142ae7d"
+    },
+    ".claude/hooks/session-role.js": {
+      "kind": "asset",
+      "sha256": "29b64fcb37ac8299e0f6cd74b2e248271623ddffb492fe571623db9a66a40b7a"
+    },
+    ".claude/hooks/session-role.test.js": {
+      "kind": "asset",
+      "sha256": "9a87dee6faad101f6fbe00d893751725b71013806b830dae151a3de8fe111de5"
+    },
+    ".claude/rules/karpathy-guidelines.md": {
+      "kind": "generated",
+      "sha256": "15e2c9e167f27092b43a19cacf43fad398d6a6b2303ce4056a4261c2fed487a6"
+    },
+    ".claude/rules/ponytail.md": {
+      "kind": "generated",
+      "sha256": "e14cd131645de60c715afdf305ffdd19cd4ad708f407366b5ed83316d6286cd3"
+    },
+    ".claude/scripts/coderabbit-prompt.js": {
+      "kind": "asset",
+      "sha256": "ed178667f5f3b8ce437d3a0f0b928f39f245dc95534b042c4aa564d4f07fa4ce"
+    },
+    ".claude/scripts/coderabbit-prompt.test.js": {
+      "kind": "asset",
+      "sha256": "478882d5ff341cfe7cdc4a1878d71d4f41f206b317d43248af75df5956fc5426"
+    },
+    ".claude/scripts/worktree.js": {
+      "kind": "asset",
+      "sha256": "162d969f28959e4c7d1acce721e189b182aca5b6821ef1bb0d1a07107aa292e0"
+    },
+    ".claude/scripts/worktree.test.js": {
+      "kind": "asset",
+      "sha256": "2f78f231d65bc256777e12f35aaa246658c9d375ba0ae4994f3790a84dcd139b"
+    },
+    ".claude/settings.json": {
+      "kind": "generated",
+      "sha256": "4688a8512c493ade4579390a01fbaef74d0ca09d82696a0b661ea2c734e68d3e"
+    },
+    ".claude/skills/THIRD-PARTY-NOTICES.md": {
+      "kind": "asset",
+      "sha256": "b99e27ef317fefd6a6af0166f0eae8473527ed7b2128e471c1087744f4d17569"
+    },
+    ".claude/skills/codebase-design/DEEPENING.md": {
+      "kind": "asset",
+      "sha256": "125e6b77413ad2bc7cf7a772bc74336d580a50f9e797db2178ed133d62333d06"
+    },
+    ".claude/skills/codebase-design/DESIGN-IT-TWICE.md": {
+      "kind": "asset",
+      "sha256": "90d45b2254fd37b80eb349fd3f868a610090865f1f73724755d1022018207194"
+    },
+    ".claude/skills/codebase-design/SKILL.md": {
+      "kind": "asset",
+      "sha256": "a8d50abac5a4018f60e1d911d4b6f4e36454ca14d6c390c0695a578c7de65dad"
+    },
+    ".claude/skills/diagnosing-bugs/SKILL.md": {
+      "kind": "asset",
+      "sha256": "b2bf3da3927e54c81027a817f196efa66d564cbc110bd85341306f8b396fb535"
+    },
+    ".claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh": {
+      "kind": "asset",
+      "sha256": "02d9ae4afdeea3995251c02d686b4a61bad8788682efc984b596f9fb25b21e92"
+    },
+    ".claude/skills/domain-modeling/ADR-FORMAT.md": {
+      "kind": "asset",
+      "sha256": "f1f36cd3f8d3b6474ddd5855da4e233bfc4ae1a1c5024909ccf11871819a41b2"
+    },
+    ".claude/skills/domain-modeling/CONTEXT-FORMAT.md": {
+      "kind": "asset",
+      "sha256": "b8cc318f2a4285b530e908b6bc43901c3c5cd11100362636bbc4216639bef597"
+    },
+    ".claude/skills/domain-modeling/SKILL.md": {
+      "kind": "asset",
+      "sha256": "152e2c97239affb12a60c5f4a7e74ab546a49ae169688c81f4e2ccc42dafa579"
+    },
+    ".claude/skills/grill-with-docs/SKILL.md": {
+      "kind": "asset",
+      "sha256": "291c1af1ca646cd765864042ff2552dd51e971d13643c93b334cf7a9928ad35e"
+    },
+    ".claude/skills/grilling/SKILL.md": {
+      "kind": "asset",
+      "sha256": "fe00af3e1815f97c0a7644605479328a726b5cd95ba6ef56a4be2a92fae6c20f"
+    },
+    ".claude/skills/handoff/SKILL.md": {
+      "kind": "asset",
+      "sha256": "94bee8c16cbfcf9f1e15187f7e5d0d5a93c4adb7c512feceecaab80c8ff7c059"
+    },
+    ".claude/skills/improve-codebase-architecture/HTML-REPORT.md": {
+      "kind": "asset",
+      "sha256": "55fecfdc7dbb9a283e9b39cc67bfdc77fe8cca8a6ef0f12c0c2826b418407e20"
+    },
+    ".claude/skills/improve-codebase-architecture/SKILL.md": {
+      "kind": "asset",
+      "sha256": "54ae0771ab0014cd95838fb64230c936e4c408fad764ca27c53cdd7ef9215ade"
+    },
+    ".claude/skills/orchestrate/SKILL.md": {
+      "kind": "asset",
+      "sha256": "0f29cd1340474e30b7cc71ae02ec4d6caaac356885b4bd3dc0b8735b7a2cc2dd"
+    },
+    ".claude/skills/setup-matt-pocock-skills/SKILL.md": {
+      "kind": "asset",
+      "sha256": "b9abec8b69bb55d154f56603b250e6e9c0b7c0e90d08beea5052c2c3e0ca6359"
+    },
+    ".claude/skills/setup-matt-pocock-skills/domain.md": {
+      "kind": "asset",
+      "sha256": "25be404b58798b3cb2d51c93dba2ab052fc3a425632185726ac3f5fcff193b99"
+    },
+    ".claude/skills/setup-matt-pocock-skills/issue-tracker-github.md": {
+      "kind": "asset",
+      "sha256": "432a2910fd672688c122ddcee370a7f75eb9149aa7b1031c284deb30730e473e"
+    },
+    ".claude/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
+      "kind": "asset",
+      "sha256": "eba02215758de8176321054d7336747e61f360140b6ffc9e5300003d5394592f"
+    },
+    ".claude/skills/setup-matt-pocock-skills/issue-tracker-local.md": {
+      "kind": "asset",
+      "sha256": "9a052f4599525e581721ec24cb2ae3e0296b79053e39f684b540d34d3a4f6528"
+    },
+    ".claude/skills/setup-matt-pocock-skills/triage-labels.md": {
+      "kind": "asset",
+      "sha256": "4f53c9b40ce2651e3611aa090eaedbd6dbc9b71ef8c5f7e65eac0d8263190d0d"
+    },
+    ".claude/skills/tdd/SKILL.md": {
+      "kind": "asset",
+      "sha256": "55932d53e1242439d4a023ca78edc220f935049405a08bb92959235c55627a27"
+    },
+    ".claude/skills/tdd/mocking.md": {
+      "kind": "asset",
+      "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+    },
+    ".claude/skills/tdd/refactoring.md": {
+      "kind": "asset",
+      "sha256": "54fced22dd1911b7094c3fe7979b7c1a40d40be307482c4adf7dc0588f27d6cc"
+    },
+    ".claude/skills/tdd/tests.md": {
+      "kind": "asset",
+      "sha256": "184530683110044d5bfe76a118e9700bc4d0de2183b5d165a99c5f7b149b650d"
+    },
+    ".claude/skills/to-issues/SKILL.md": {
+      "kind": "asset",
+      "sha256": "cc8541f05f4f4321afd7d6f453ae6344ce4267277d45176e5eb440f482f01f82"
+    },
+    ".claude/skills/tooling-features/SKILL.md": {
+      "kind": "asset",
+      "sha256": "bf228fd0c118a868bc32f999f530e67fc977249c02b381d8ceab6c32c4f7430a"
+    },
+    ".claude/skills/triage/AGENT-BRIEF.md": {
+      "kind": "asset",
+      "sha256": "eadd6560a9be94e2272d3773970c2e759d6d40bdb98aeb78cc820517548a532a"
+    },
+    ".claude/skills/triage/OUT-OF-SCOPE.md": {
+      "kind": "asset",
+      "sha256": "036e0d486328ec2d1f26bac650056aa01b53ded018704d9b01f2b7ef5aaf902d"
+    },
+    ".claude/skills/triage/SKILL.md": {
+      "kind": "asset",
+      "sha256": "4aa2b710fc4fe932369c756082802bcbf66937ea246d7724ce679db7b95a834a"
+    },
+    ".claude/templates/cloud-helper-brief.md": {
+      "kind": "asset",
+      "sha256": "3f403d09d5b3d126863880ec445765983bf246cb97b26c9a1fde99770f1b4f4c"
+    },
+    ".claude/workflow.md": {
+      "kind": "generated",
+      "sha256": "4f19f11c5a64925eab212987dfbafd4ccb155e11db444c4bf981430ebc5ffa76"
+    },
+    ".claude/workflows/orchestrate-run.js": {
+      "kind": "asset",
+      "sha256": "783a27f7011a5fe122585d540283c432eb10cb25721629bd1d5eff7041daeb9d"
+    },
+    ".cursor/agents/lead.md": {
+      "kind": "generated",
+      "sha256": "709d50ec9e1e5c5d7431cc68df3e49d18e4899705714c5b987e6af113966c8c2"
+    },
+    ".cursor/agents/reviewer.md": {
+      "kind": "generated",
+      "sha256": "5b506da381c45df299684e51ae9d01c3fcf5275133ba75cc4f07198ae5d6f36c"
+    },
+    ".cursor/agents/scout.md": {
+      "kind": "generated",
+      "sha256": "ac15660ffb1ab48af057e16e15c795c2059c44b95b7557394b0a9cafe01b0c66"
+    },
+    ".cursor/agents/verifier.md": {
+      "kind": "generated",
+      "sha256": "f17c95c3bb3f0ee43c4506dadf5b685fd38ca78d80c15324f2fdd26aa9df1ba0"
+    },
+    ".cursor/hooks.json": {
+      "kind": "generated",
+      "sha256": "28c850ddd93f0eb62769ff47a0edfd13daa1d50e43203b438b88a7afc20da763"
+    },
+    ".cursor/mcp.json": {
+      "kind": "generated",
+      "sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02"
+    },
+    ".cursor/permissions.json": {
+      "kind": "generated",
+      "sha256": "675d3401eb3180f5c23546d9b24d6c77713cf915d178f0196a2bd0d745bebce2"
+    },
+    ".cursor/rules/karpathy-guidelines.mdc": {
+      "kind": "asset",
+      "sha256": "259cf32ac1a493b7bf863992bbb968079a2b6ffdce99dad092ec6f4e2764717d"
+    },
+    ".cursor/rules/ponytail.mdc": {
+      "kind": "asset",
+      "sha256": "be73e0344a472062589f22e21474c7eb3a9cd14acd9fc292e841315eed08c281"
+    },
+    ".grok/agents/lead.md": {
+      "kind": "generated",
+      "sha256": "709d50ec9e1e5c5d7431cc68df3e49d18e4899705714c5b987e6af113966c8c2"
+    },
+    ".grok/agents/reviewer.md": {
+      "kind": "generated",
+      "sha256": "5b506da381c45df299684e51ae9d01c3fcf5275133ba75cc4f07198ae5d6f36c"
+    },
+    ".grok/agents/scout.md": {
+      "kind": "generated",
+      "sha256": "0956350f8241745a33135651222c2417cd6bf789bbc5738617882356ff637b13"
+    },
+    ".grok/agents/verifier.md": {
+      "kind": "generated",
+      "sha256": "5d68f59c013de091dbc08e69ac9bb9dc2db0961d1b2ae8ffeb122cd4a5950dc2"
+    },
+    ".grok/config.toml": {
+      "kind": "generated",
+      "sha256": "c87c09a46a22c2dbe739df10b3b80da41775934467f1a6685c2a6aac7b8216d7"
+    },
+    ".grok/hooks/agent-tooling.json": {
+      "kind": "generated",
+      "sha256": "ceecea5a99b4f824f32fb7ddafc115ac8d75d836577b7a1bc3c72e98b05609f9"
+    },
+    ".mcp.json": {
+      "kind": "generated",
+      "sha256": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02"
+    }
+  },
+  "blocks": [
+    ".gitattributes#owned-files",
+    ".gitignore#local-only",
+    "AGENTS.md#policy",
+    "AGENTS.md#repo-facts"
+  ],
+  "blockHashes": {
+    ".gitattributes#owned-files": "fd0e0facf62938a68e8ce2a58430e5f5dfbe049d6cce8f44dedb9a4a2a29ad53",
+    ".gitignore#local-only": "14bb226899af3503fab21e993fd7533ad0b7cba2181fb097e9f711a9b284a6f2",
+    "AGENTS.md#policy": "839ad7f723402251ef956c4142dd61c877ae34bebdaa21ee0a5810082a773139",
+    "AGENTS.md#repo-facts": "734ecdfe6a0b47eb05dc51d421eb29c4087b2c028b2e0af7c61d56140f3ffcf6"
+  }
+}

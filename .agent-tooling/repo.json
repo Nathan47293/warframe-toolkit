@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "warframe-toolkit",
+  "branches": {
+    "production": "main",
+    "integration": null,
+    "productionDeploysOnMerge": true
+  },
+  "ci": {
+    "requiredChecks": []
+  },
+  "mcp": {
+    "servers": []
+  }
+}
