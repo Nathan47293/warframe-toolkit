@@ -2,8 +2,8 @@
   "lockVersion": 1,
   "upstream": {
     "repo": "Nathan47293/marshal",
-    "commit": "3f7e4aa1855970089076cf99a73869b2efa5ee73",
-    "describe": "3f7e4aa",
+    "commit": "dc930d2bf670093612fa957b8c1c28b29845d5f8",
+    "describe": "dc930d2",
     "dirty": false
   },
   "generator": {
@@ -192,11 +192,11 @@
     },
     ".claude/scripts/coderabbit-prompt.js": {
       "kind": "asset",
-      "sha256": "ed178667f5f3b8ce437d3a0f0b928f39f245dc95534b042c4aa564d4f07fa4ce"
+      "sha256": "c97947b0cf8bda49c9b6dba9fce8ed176953bf01693701328e450982fe026b6a"
     },
     ".claude/scripts/coderabbit-prompt.test.js": {
       "kind": "asset",
-      "sha256": "478882d5ff341cfe7cdc4a1878d71d4f41f206b317d43248af75df5956fc5426"
+      "sha256": "f1eccf86453dd5b8e7f38109936fdc9088361a115778cb0052c0e389f024c3bc"
     },
     ".claude/scripts/worktree.js": {
       "kind": "asset",
